@@ -1,1 +1,63 @@
 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALMAS ACCOUNTING</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f3f4f6;color:#222}
+header{background:#202020;color:#d6b45b;padding:22px;text-align:center}
+header h2{margin:0}
+header p{margin:8px 0 0;color:white}
+main{padding:15px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:white;padding:20px 10px;border-radius:12px;text-align:center;box-shadow:0 2px 8px #ddd}
+.card h3{margin:5px;font-size:17px;color:#8b6b20}
+.card p{font-size:13px;color:#666}
+section{background:white;padding:18px;border-radius:12px;margin-top:16px}
+button{background:#8b6b20;color:white;border:0;border-radius:8px;padding:12px;margin:4px;cursor:pointer}
+input{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:7px}
+footer{text-align:center;padding:20px;color:#777;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<h2>💎 ALMAS ACCOUNTING</h2>
+<p>نظام المحاسبة والإدارة المتكامل</p>
+</header>
+<main>
+<section>
+<h3>مرحباً بك في نظام الماس</h3>
+<p>إدارة الحسابات والمبيعات والمشتريات والمخزون</p>
+</section>
+<div class="cards">
+<div class="card">💰<h3>الصندوق</h3><p>الحركات النقدية</p></div>
+<div class="card">👥<h3>العملاء</h3><p>الأرصدة والديون</p></div>
+<div class="card">📦<h3>المخزون</h3><p>الأصناف والكميات</p></div>
+<div class="card">🧾<h3>الفواتير</h3><p>المبيعات والمشتريات</p></div>
+<div class="card">📊<h3>التقارير</h3><p>الأرباح والخسائر</p></div>
+<div class="card">⚙️<h3>الإعدادات</h3><p>إعدادات النظام</p></div>
+</div>
+<section>
+<h3>بيانات الشركة</h3>
+<input id="company" placeholder="اسم الشركة">
+<button onclick="saveCompany()">حفظ اسم الشركة</button>
+<p id="message"></p>
+</section>
+</main>
+<footer>
+حقوق التطبيق محفوظة لمحمد هيثم عبيد العبيدي
+</footer>
+<script>
+function saveCompany(){
+const name=document.getElementById('company').value.trim();
+if(!name){alert('يرجى كتابة اسم الشركة');return;}
+localStorage.setItem('almas_company',name);
+document.getElementById('message').textContent='تم حفظ اسم الشركة: '+name;
+}
+</script>
+</body>
+</html>
+
